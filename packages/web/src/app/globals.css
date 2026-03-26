@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --foreground: 15 23 42;
+  --background: 248 250 252;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: rgb(var(--background));
+  color: rgb(var(--foreground));
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Background gradient for 2026 aesthetics */
+body::before {
+  content: '';
+  position: absolute;
+  top: -20vh;
+  left: -20vw;
+  width: 140vw;
+  height: 140vh;
+  background: radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.08) 0%, rgba(248, 250, 252, 0) 60%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+@layer components {
+  .status-dot {
+    @apply inline-block w-2.5 h-2.5 rounded-full flex-shrink-0 animate-pulse-slow;
+    box-shadow: 0 0 10px currentColor;
+  }
+  .card {
+    @apply bg-white/70 backdrop-blur-xl rounded-2xl border border-slate-200/50 shadow-[0_8px_30px_rgb(0,0,0,0.04)] transition-all duration-300;
+  }
+  .card:hover {
+    @apply shadow-[0_8px_40px_rgb(0,0,0,0.08)] border-slate-200/80 transform -translate-y-1;
+  }
+  .badge {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-[11px] uppercase tracking-wider font-semibold border backdrop-blur-md;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-slate-900 text-white text-sm font-semibold rounded-xl hover:bg-slate-800 transition-all shadow-[0_0_20px_rgba(15,23,42,0.15)] hover:shadow-[0_0_25px_rgba(15,23,42,0.3)] transform hover:-translate-y-0.5 disabled:opacity-50 disabled:hover:translate-y-0 disabled:hover:shadow-none;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-white/80 backdrop-blur-md text-slate-700 text-sm font-semibold rounded-xl border border-slate-200/60 hover:bg-white hover:border-slate-300 transition-all transform hover:-translate-y-0.5;
+  }
+  .input {
+    @apply block w-full rounded-xl border border-slate-200/60 bg-white/60 backdrop-blur-sm px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500/50 transition-all shadow-inner;
+  }
+}

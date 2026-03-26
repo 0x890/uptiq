@@ -1,0 +1,19 @@
+{
+  "name": "@uptiq/agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "Lightweight server monitoring agent for Uptiq",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "tsx": "^4.19.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.12.0",
+    "typescript": "^5.7.3"
+  }
+}

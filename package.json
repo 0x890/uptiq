@@ -1,0 +1,17 @@
+{
+  "name": "uptiq",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --workspace=packages/api",
+    "dev:web": "npm run dev --workspace=packages/web",
+    "dev:processor": "npm run dev --workspace=packages/processor",
+    "dev:agent": "npm run dev --workspace=packages/agent",
+    "build": "npm run build --workspaces --if-present",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down"
+  }
+}
